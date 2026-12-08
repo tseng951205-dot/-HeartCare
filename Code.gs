@@ -366,6 +366,12 @@ function saveSensorData(data) {
     data.battery,
     data.event_type
   ]);
+PropertiesService
+  .getScriptProperties()
+  .setProperty(
+    "LAST_DEVICE_SEEN",
+    new Date().toISOString()
+  );
 }
 
 // =========================================
