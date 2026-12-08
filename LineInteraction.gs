@@ -350,3 +350,28 @@ function handleGetDailyIntake(replyToken) {
     replyToLine(replyToken, "⚠️ 今日紀錄查詢失敗：" + e.toString());
   }
 }
+function replyImageToLine(replyToken, imageUrl) {
+
+  const url =
+    "https://api.line.me/v2/bot/message/reply";
+
+  const payload = {
+    replyToken: replyToken,
+    messages: [{
+      type: "image",
+      originalContentUrl: imageUrl,
+      previewImageUrl: imageUrl
+    }]
+  };
+
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    headers: {
+      Authorization:
+        "Bearer " +
+        LINE_CHANNEL_ACCESS_TOKEN
+    },
+    payload: JSON.stringify(payload)
+  });
+}
