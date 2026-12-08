@@ -705,3 +705,49 @@ function checkDeviceOffline() {
     );
   }
 }
+function createHeartRateChart() {
+
+  const ss =
+    SpreadsheetApp.openById(SHEET_ID);
+
+  const sheet =
+    ss.getSheetByName("SensorDataLog");
+
+  const values =
+    sheet.getDataRange().getValues();
+
+  const labels = [];
+  const hr = [];
+
+  const start =
+    Math.max(1, values.length - 20);
+
+  for (let i = start; i < values.length; i++) {
+
+    labels.push(
+      Utilities.formatDate(
+        new Date(values[i][0]),
+        Session.getScriptTimeZone(),
+        "HH:mm"
+      )
+    );
+
+    hr.push(values[i][2]); // HR欄
+  }
+
+  const chart = {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Heart Rate",
+        data: hr,
+        borderColor: "red",
+        fill: false
+      }]
+    }
+  };
+
+  return "https://quickchart.io/chart?c=" +
+         encodeURIComponent(JSON.stringify(chart));
+ } 
