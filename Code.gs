@@ -680,9 +680,9 @@ function checkDeviceOffline() {
     sendLineAlert(
       "⚠️ 設備失聯超過10分鐘\n\n" +
       "可能原因：\n" +
-      "• Wi‑Fi斷線\n" +
+      "• Wi‑Fi 斷線\n" +
       "• 停電\n" +
-      "• ESP32異常\n\n" +
+      "• ESP32 異常\n\n" +
       "請照護者撥打電話確認長輩安全。"
     );
 
@@ -699,7 +699,7 @@ function checkDeviceOffline() {
     );
   }
 
-  if(diff <= 10){
+  if (diff <= 10) {
     props.deleteProperty(
       "OFFLINE_ALERT"
     );
