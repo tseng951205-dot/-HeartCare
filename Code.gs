@@ -658,3 +658,50 @@ function testSensorData() {
   };
   handleSensorData(fake);
 }
+function checkDeviceOffline() {
+
+  const props =
+    PropertiesService.getScriptProperties();
+
+  const lastSeen =
+    props.getProperty("LAST_DEVICE_SEEN");
+
+  if (!lastSeen) return;
+
+  const diff =
+    (Date.now() - new Date(lastSeen).getTime())
+    / 1000 / 60;
+
+  const alerted =
+    props.getProperty("OFFLINE_ALERT");
+
+  if (diff > 10 && alerted !== "1") {
+
+    sendLineAlert(
+      "⚠️ 設備失聯超過10分鐘\n\n" +
+      "可能原因：\n" +
+      "• Wi‑Fi斷線\n" +
+      "• 停電\n" +
+      "• ESP32異常\n\n" +
+      "請照護者撥打電話確認長輩安全。"
+    );
+
+    saveAlertLog(
+      new Date(),
+      DEFAULT_DEVICE_ID,
+      "DEVICE_OFFLINE",
+      "設備失聯超過10分鐘"
+    );
+
+    props.setProperty(
+      "OFFLINE_ALERT",
+      "1"
+    );
+  }
+
+  if(diff <= 10){
+    props.deleteProperty(
+      "OFFLINE_ALERT"
+    );
+  }
+}
