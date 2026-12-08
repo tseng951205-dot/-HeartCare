@@ -750,4 +750,4 @@ function createHeartRateChart() {
 
   return "https://quickchart.io/chart?c=" +
          encodeURIComponent(JSON.stringify(chart));
- } 
+} 
