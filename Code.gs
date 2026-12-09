@@ -11,7 +11,7 @@
 // =========================================
 // 全域配置 
 // =========================================
-const SHEET_ID = "1YGpMl0RqhJNAxfdQ9QuZkhAOlzioX8d88uvGhBgaelQ";
+const SHEET_ID = "";
 const LINE_CHANNEL_ACCESS_TOKEN = "";
 
 const DEFAULT_DEVICE_ID = "";
