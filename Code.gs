@@ -12,9 +12,9 @@
 // 全域配置 
 // =========================================
 const SHEET_ID = "1YGpMl0RqhJNAxfdQ9QuZkhAOlzioX8d88uvGhBgaelQ";
-const LINE_CHANNEL_ACCESS_TOKEN = "Vl/wV1ayocdRcMmc/KZuNnLINko1ZpJRqJwZBFOycPlUCZBvI+NLB7NyR/8eGrud+rpSwaj2lUpIN9QqTcNXrs tNxZnU1iu0Ls+lvQnXMxQ/XTwj8KnlqN4ZD93/3HVOvDMba6DnFuKgOy81F5pvzQdB04t89/1O/w1cDnyilFU=";
+const LINE_CHANNEL_ACCESS_TOKEN = "";
 
-const DEFAULT_DEVICE_ID = "HeartCare_ESP32_01";
+const DEFAULT_DEVICE_ID = "";
 
 // 異常判斷閾值 & 警報冷卻時間
 const HEART_RATE_MIN = 60;
